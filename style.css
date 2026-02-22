@@ -1,0 +1,116 @@
+/* style.css
+   Responsive timeline with scroll-snap and hover interactions
+   Intel-inspired color palette and clean layout
+*/
+
+:root{
+  --dark-blue:#003366;
+  --mid-blue:#0071c5;
+  --light-blue:#2a9df4;
+  --muted:#6b7280;
+  --card-bg:#ffffff;
+  --page-padding:1rem;
+  --max-width:1200px;
+}
+
+/* Basic reset and typography */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, cascade;
+  color:#0b1220;
+  background:#f8fafc;
+  -webkit-font-smoothing:antialiased;
+}
+
+.hero{
+  background:linear-gradient(135deg,var(--dark-blue) 0%, var(--mid-blue) 100%);
+  color:white;
+  padding:4rem var(--page-padding);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero-content{max-width:var(--max-width);margin:0 auto}
+.hero-title{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:0 0 .5rem}
+.hero-subtitle{margin:0;opacity:0.92;max-width:900px;margin-left:auto;margin-right:auto}
+
+.container{max-width:var(--max-width);margin:2rem auto;padding:0 var(--page-padding)}
+
+/* Timeline: horizontal on wide screens */
+.timeline{
+  display:flex;
+  gap:1.25rem;
+  padding:1rem 0 2rem 0;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory; /* LevelUp requirement */
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Individual card */
+.card{
+  flex:0 0 320px; /* fixed card width for horizontal scrolling */
+  min-width:260px;
+  background:var(--card-bg);
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(12,20,40,0.06);
+  overflow:hidden;
+  transition:transform 250ms ease, box-shadow 250ms ease;
+  scroll-snap-align:center; /* LevelUp requirement */
+  display:flex;
+  flex-direction:column;
+}
+
+/* Hover / focus effects */
+.card:hover, .card:focus-within{
+  transform:translateY(-8px) scale(1.02); /* subtle lift and scale */
+  box-shadow:0 12px 28px rgba(12,20,40,0.12);
+}
+
+.card-media img{
+  width:100%;
+  height:180px;
+  object-fit:cover; /* ensure images are properly sized */
+  display:block;
+}
+
+.card-body{padding:1rem 1rem 1.25rem 1rem}
+.card-year{color:var(--mid-blue);margin:0;font-size:.9rem}
+.card-title{margin:.25rem 0 .5rem 0;font-size:1.06rem}
+.card-details{
+  margin:0;
+  color:var(--muted);
+  overflow:hidden;
+  max-height:0; /* hidden by default */
+  opacity:0;
+  transition:opacity 320ms ease, max-height 320ms ease, margin 320ms ease;
+}
+
+/* Reveal details on hover or keyboard focus */
+.card:hover .card-details,
+.card:focus-within .card-details{
+  max-height:220px; /* enough room for the paragraph */
+  opacity:1;
+  margin-top:0.6rem;
+}
+
+/* Reflections */
+/* reflections removed — layout simplified per request */
+
+/* Responsive: stack vertically on small screens */
+@media (max-width:800px){
+  .timeline{flex-direction:column;overflow-x:visible;scroll-snap-type:none;padding:0}
+  .card{flex:0 0 auto;width:100%;min-width:100%;}
+  .card-media img{height:220px}
+  /* reflections removed */
+}
+
+/* Accessibility: keyboard-visible focus */
+.card:focus{outline:3px solid rgba(0,113,197,0.12);outline-offset:4px}
+
+/* Small touch-ups for scrollbar appearance (non-critical) */
+.timeline::-webkit-scrollbar{height:10px}
+.timeline::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--mid-blue),var(--light-blue));border-radius:999px}
+/* Add your CSS here */
