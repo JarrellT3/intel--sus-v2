@@ -1,5 +1,354 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive Timeline — RTL + Bootstrap</title>
+
+    <!-- Bootstrap 5 CSS (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Page styles (small, focused CSS) -->
+    <style>
+      /* Intel-inspired color palette */
+      :root{
+        --intel-blue: #0071c5;
+        --intel-dark: #003a63;
+        --accent: #00a3e0;
+        --muted: #6c757d;
+      }
+
+      /* Logical properties used for better RTL/LTR support */
+      body{
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        color: var(--intel-dark);
+        background-color: #f8fbff;
+        padding-block-end: 3rem;
+      }
+
+      /* Header brand styling */
+      .brand {
+        font-weight: 600;
+        color: var(--intel-blue);
+      }
+
+      /* Timeline styles: responsive, accessible */
+      .timeline {
+        position: relative;
+        margin-inline: auto;
+        padding: 2rem 0;
+      }
+
+      .timeline::before{
+        /* vertical line (center) — use inset logical properties */
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        inline-size: 4px;
+        background: linear-gradient(180deg, var(--accent), var(--intel-blue));
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .timeline-item{
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 900px;
+        margin-inline: auto;
+        margin-block: 1.5rem;
+      }
+
+      /* Use flex and ordering to place items left/right around center line */
+      .timeline-item .content{
+        background: white;
+        padding: 1rem 1.25rem;
+        border-radius: .5rem;
+        box-shadow: 0 4px 18px rgba(3,27,47,0.06);
+      }
+
+      .timeline-item .marker{
+        min-inline-size: 40px;
+        min-block-size: 40px;
+        border-radius: 50%;
+        background: var(--intel-blue);
+        color: white;
+        display: inline-grid;
+        place-items: center;
+        font-weight: 700;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      }
+
+      /* Positioning left / right — adapt for RTL when dir=rtl on <html> */
+      .left {
+        justify-content: flex-end;
+        text-align: right;
+      }
+
+      .right {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      /* When RTL, flip left/right behaviors automatically */
+      :root[dir="rtl"] .left { justify-content: flex-start; text-align: left; }
+      :root[dir="rtl"] .right { justify-content: flex-end; text-align: right; }
+
+      /* Responsive: stack on small screens */
+      @media (max-width: 767.98px){
+        .timeline::before{ left: 8px; transform: none; }
+        .timeline-item{ flex-direction: row; }
+        .timeline-item .content{ margin-left: .75rem; }
+      }
+
+      /* Three-column features spacing */
+      .feature .bi{ font-size: 1.5rem; color: var(--intel-blue); }
+
+      footer{ background:#e9f4ff; padding: 2rem 0; }
+    </style>
+
+  </head>
+  <body>
+
+    <!-- Page header / navigation -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand brand" href="#">Intel Timeline</a>
+
+        <!-- Language toggle & small-screen toggler -->
+        <div class="d-flex align-items-center">
+          <div class="me-2">
+            <button id="langToggle" class="btn btn-outline-primary btn-sm" aria-pressed="false" aria-label="Toggle language">العربية</button>
+          </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <nav class="collapse navbar-collapse" id="navMenu" aria-label="Main navigation">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#timeline">Timeline</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="#subscribe">Subscribe</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mt-5" id="main" tabindex="-1">
+
+      <!-- Accessible page heading -->
+      <div class="text-center mb-4">
+        <h1 class="h2">Project Timeline</h1>
+        <p class="text-muted">A responsive timeline with RTL support and Bootstrap components.</p>
+      </div>
+
+      <!-- TIMELINE SECTION -->
+      <section id="timeline" class="timeline" aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading" class="visually-hidden">Timeline events</h2>
+
+        <!-- Timeline item 1 (left) -->
+        <div class="timeline-item left d-md-flex align-items-start">
+          <div class="col-md-5 order-md-1 content" role="article">
+            <h3 class="h5">Project Kickoff</h3>
+            <p class="mb-0 text-muted">Initial planning and stakeholder alignment. Deliverables and timeline established.</p>
+          </div>
+          <div class="marker ms-3 mt-1" aria-hidden="true">1</div>
+        </div>
+
+        <!-- Timeline item 2 (right) -->
+        <div class="timeline-item right d-md-flex align-items-start">
+          <div class="marker me-3 mt-1" aria-hidden="true">2</div>
+          <div class="col-md-5 order-md-2 content" role="article">
+            <h3 class="h5">Design & Prototyping</h3>
+            <p class="mb-0 text-muted">Wireframes and accessible design prototypes are created and reviewed with users.</p>
+          </div>
+        </div>
+
+        <!-- Timeline item 3 (left) -->
+        <div class="timeline-item left d-md-flex align-items-start">
+          <div class="col-md-5 order-md-1 content" role="article">
+            <h3 class="h5">Development</h3>
+            <p class="mb-0 text-muted">Implementation using Bootstrap and modern, accessible patterns. Unit tests added.</p>
+          </div>
+          <div class="marker ms-3 mt-1" aria-hidden="true">3</div>
+        </div>
+
+      </section>
+
+      <!-- THREE-COLUMN FEATURES SECTION (Bootstrap Grid) -->
+      <section id="features" class="my-5">
+        <h2 class="h4 mb-3">Key Features</h2>
+        <p class="text-muted mb-4">Three-column responsive feature list using Bootstrap grid. Stacks on mobile for clarity.</p>
+
+        <div class="row gy-4">
+          <div class="col-md-4">
+            <div class="feature bg-white p-3 rounded shadow-sm h-100">
+              <h3 class="h6 d-flex align-items-center"><i class="bi bi-gear-fill me-2" aria-hidden="true"></i> Robust</h3>
+              <p class="text-muted">Built with stability in mind, suitable for production use with predictable layouts.</p>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#featureModal" aria-controls="featureModal">Learn More</button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature bg-white p-3 rounded shadow-sm h-100">
+              <h3 class="h6 d-flex align-items-center"><i class="bi bi-shield-lock-fill me-2" aria-hidden="true"></i> Secure</h3>
+              <p class="text-muted">Security and privacy are considered during each phase of design and implementation.</p>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#featureModal">Learn More</button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature bg-white p-3 rounded shadow-sm h-100">
+              <h3 class="h6 d-flex align-items-center"><i class="bi bi-speedometer2 me-2" aria-hidden="true"></i> Performant</h3>
+              <p class="text-muted">Optimized resources and responsive design lead to fast, fluid user experiences.</p>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#featureModal">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBSCRIPTION FORM -->
+      <section id="subscribe" class="my-5">
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h3 class="h5">Subscribe for updates</h3>
+                <p class="text-muted">Join our mailing list to receive the latest updates and release notes.</p>
+
+                <form id="subscribeForm" novalidate aria-label="Subscription form">
+                  <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your full name" required aria-required="true">
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required aria-required="true">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Modal (Bootstrap interactive component) - improves UX for Learn More -->
+    <div class="modal fade" id="featureModal" tabindex="-1" aria-labelledby="featureModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="featureModalLabel">Feature details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">This modal provides more details about a selected feature. It’s keyboard-accessible and dismissible using Esc.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <a href="#features" class="btn btn-primary">View features</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer with subscription confirmation & social links -->
+    <footer class="mt-5">
+      <div class="container text-center">
+        <p class="mb-1 text-muted">© 2026 Intel Timeline. All rights reserved.</p>
+        <div>
+          <a href="#" class="text-decoration-none me-2" aria-label="Twitter"><i class="bi bi-twitter me-1" aria-hidden="true"></i>Twitter</a>
+          <a href="#" class="text-decoration-none me-2" aria-label="LinkedIn"><i class="bi bi-linkedin me-1" aria-hidden="true"></i>LinkedIn</a>
+          <a href="#" class="text-decoration-none" aria-label="GitHub"><i class="bi bi-github me-1" aria-hidden="true"></i>GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Page JavaScript: RTL toggle, form validation, language persistence -->
+    <script>
+      // Keep code concise and commented for learning
+
+      // Elements
+      const langToggle = document.getElementById('langToggle');
+      const htmlEl = document.documentElement; // <html>
+
+      // Initialize language from localStorage or default to 'en'
+      const savedLang = localStorage.getItem('siteLang') || 'en';
+      applyLanguage(savedLang);
+
+      // Toggle button: clicks alternate between English and Arabic
+      langToggle.addEventListener('click', () => {
+        const newLang = (htmlEl.lang === 'en') ? 'ar' : 'en';
+        applyLanguage(newLang);
+      });
+
+      function applyLanguage(lang){
+        if(lang === 'ar'){
+          htmlEl.lang = 'ar';
+          // Apply RTL by setting dir attribute at root — many UA and assistive tech respect this
+          htmlEl.setAttribute('dir', 'rtl');
+          // Update toggle label and aria-pressed
+          langToggle.textContent = 'English';
+          langToggle.setAttribute('aria-pressed', 'true');
+        } else {
+          htmlEl.lang = 'en';
+          htmlEl.setAttribute('dir', 'ltr');
+          langToggle.textContent = 'العربية';
+          langToggle.setAttribute('aria-pressed', 'false');
+        }
+        // Persist choice
+        localStorage.setItem('siteLang', lang);
+      }
+
+      // Simple Bootstrap-enabled form validation
+      (function(){
+        const form = document.getElementById('subscribeForm');
+        form.addEventListener('submit', function(event){
+          if(!form.checkValidity()){
+            event.preventDefault();
+            event.stopPropagation();
+            form.classList.add('was-validated');
+          } else {
+            event.preventDefault();
+            // For demo: show a confirmation using the modal
+            const modalEl = document.getElementById('featureModal');
+            const bsModal = new bootstrap.Modal(modalEl);
+            modalEl.querySelector('.modal-title').textContent = 'Subscribed';
+            modalEl.querySelector('.modal-body').textContent = 'Thank you for subscribing! We will keep you updated.';
+            bsModal.show();
+            form.reset();
+            form.classList.remove('was-validated');
+          }
+        }, false);
+      })();
+
+      // Accessibility: ensure main gets focus on load for screen readers
+      window.addEventListener('load', () => {
+        const main = document.querySelector('main');
+        if(main){ main.focus(); }
+      });
+    </script>
+
+  </body>
+</html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
